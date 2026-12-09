@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ja"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>メニュー | My Café Online</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/cafe.css}"
+          href="/css/cafe.css">
+
+</head>
+
+<body>
+
+    <header class="site-header">
+
+        <h1>My Café Online</h1>
+
+    </header>
+
+    <main class="container">
+
+        <h2>メニュー</h2>
+
+        <p>
+            現在販売中の商品：
+            <strong th:text="${activeProductCount}">0</strong>
+            件
+        </p>
+
+        <!-- カテゴリ移動 -->
+
+        <nav class="category-nav">
+
+            <a href="#drink">ドリンク</a>
+
+            <a href="#food">フード</a>
+
+        </nav>
+
+        <!-- ドリンク -->
+
+        <section id="drink" class="menu-category">
+
+            <h3>ドリンク</h3>
+
+            <p th:if="${#lists.isEmpty(drinks)}">
+                現在、販売中のドリンクはありません。
+            </p>
+
+            <div class="product-grid">
+
+                <article class="product-card"
+                         th:each="product : ${drinks}">
+
+                    <div class="product-image">
+                        ☕
+                    </div>
+
+                    <h4 th:text="${product.name}">商品名</h4>
+
+                    <p class="product-description"
+                       th:text="${product.description}">
+                        商品説明
+                    </p>
+
+                    <p class="product-price"
+                       th:text="|${#numbers.formatDecimal(product.price, 1, 'COMMA', 0, 'POINT')}円|">
+                        350円
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- フード -->
+
+        <section id="food" class="menu-category">
+
+            <h3>フード</h3>
+
+            <p th:if="${#lists.isEmpty(foods)}">
+                現在、販売中のフードはありません。
+            </p>
+
+            <div class="product-grid">
+
+                <article class="product-card"
+                         th:each="product : ${foods}">
+
+                    <div class="product-image">
+                        🍰
+                    </div>
+
+                    <h4 th:text="${product.name}">商品名</h4>
+
+                    <p class="product-description"
+                       th:text="${product.description}">
+                        商品説明
+                    </p>
+
+                    <p class="product-price"
+                       th:text="|${#numbers.formatDecimal(product.price, 1, 'COMMA', 0, 'POINT')}円|">
+                        450円
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- 画面遷移 -->
+
+        <div class="product-preview-links">
+
+            <a th:href="@{/}"
+               class="primary-button">
+                トップページへ
+            </a>
+
+            <a th:href="@{/login}"
+               class="primary-button">
+                ログイン画面へ
+            </a>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>
